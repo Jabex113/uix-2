@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story - Jabez</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bangers&family=Courier+Prime:wght@700&family=Permanent+Marker&family=Rock+Salt&family=Special+Elite&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="noise-canvas" aria-hidden="true"></canvas>
+
+    <div class="chaos-wrapper">
+        <svg class="deco deco-arrow" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M10,10 Q50,50 90,90 M90,90 L70,50 M90,90 L50,80" fill="none" stroke="#000" stroke-width="4"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+
+        <svg class="deco deco-scribble" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M10,50 Q30,10 50,50 T90,50" fill="none" stroke="#000" stroke-width="2"></path>
+            <path d="M15,60 Q35,20 55,60 T95,60" fill="none" stroke="#000" stroke-width="2"></path>
+        </svg>
+
+        <header class="ransom-title" aria-label="Hey! I'm Jabez">
+            <div class="char">H</div>
+            <div class="char">E</div>
+            <div class="char">Y</div>
+            <div class="char">!</div>
+            <div class="char char-gap">I</div>
+            <div class="char">'</div>
+            <div class="char">M</div>
+            <span class="title-break" aria-hidden="true"></span>
+            <div class="char char-gap char-gap-secondline">J</div>
+            <div class="char">A</div>
+            <div class="char">B</div>
+            <div class="char">E</div>
+            <div class="char">Z</div>
+        </header>
+
+        <section class="profile-section">
+            <div class="profile-img-wrapper">
+                <div class="profile-tape"></div>
+                <img src="assets/profile.jpeg" alt="Profile" class="profile-img profile-img-base">
+                <img src="assets/profile-hover.jpeg" alt="" aria-hidden="true" class="profile-img profile-img-hover">
+            </div>
+        </section>
+
+        <div class="bio-text">
+            Programmer since 2022.<br>
+            <em>Building strange things on the internet.</em>
+        </div>
+
+        <nav class="link-stack" aria-label="Main links">
+            <a href="https://jabez.site" class="link-item" target="_blank" rel="noreferrer">
+                <div class="link-bg"></div>
+                MY PORTFOLIO
+            </a>
+
+            <a href="#story-sheet" class="link-item" data-story-open>
+                <div class="link-bg"></div>
+                LISTEN TO THE STORY
+            </a>
+        </nav>
+
+        <footer class="socials">
+            <a href="https://instagram.com/lljbz69_" class="social-icon" aria-label="Instagram" target="_blank"
+                rel="noreferrer">Ig</a>
+        </footer>
+
+        <div class="deco-mark deco-ampersand" aria-hidden="true">&amp;</div>
+        <div class="deco-mark deco-burst" aria-hidden="true">?!</div>
+    </div>
+
+    <section class="topology-section" aria-labelledby="duabooth-topology-title">
+        <div class="topology-component">
+            <div id="duabooth-webgl" class="topology-webgl" aria-hidden="true"></div>
+            <div class="topology-minimal-ui" aria-hidden="true">
+                <div class="topology-line topology-line-v-left"></div>
+                <div class="topology-line topology-line-v-right"></div>
+                <div class="topology-line topology-line-h-top"></div>
+                <div class="topology-line topology-line-h-bottom"></div>
+                <h2 class="topology-side-title" id="duabooth-topology-title">heart</h2>
+            </div>
+        </div>
+    </section>
+
+    <div class="story-backdrop" data-story-close></div>
+
+    <section class="story-sheet" id="story-sheet" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-labelledby="story-title" inert>
+        <div class="story-sheet-shell">
+            <div class="story-sheet-handle" aria-hidden="true"></div>
+
+            <div class="story-app">
+                <div class="story-panel story-panel-visual">
+                    <svg class="story-topo-lines" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice"
+                        aria-hidden="true">
+                        <path d="M-50,100 Q100,50 200,150 T450,100" fill="none"></path>
+                        <path d="M-50,200 Q150,150 250,250 T450,200" fill="none"></path>
+                        <path d="M-50,300 Q120,280 220,350 T450,320" fill="none"></path>
+                        <path d="M-50,400 Q180,350 280,450 T450,420" fill="none"></path>
+                        <path d="M-50,500 Q100,480 200,550 T450,520" fill="none"></path>
+                        <circle cx="100" cy="200" r="40" fill="none"></circle>
+                        <circle cx="300" cy="400" r="60" fill="none"></circle>
+                    </svg>
+
+                    <div class="story-chip"><span data-story-chip>FIRST STORY</span></div>
+
+                    <div class="story-meta">
+                        <span class="story-meta-label" data-story-meta>Origin Stage</span>
+                        <div class="story-number">
+                            <span data-story-number>01</span>
+                            <span class="story-number-arrow" aria-hidden="true">
+                                <svg class="story-arrow-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 18V6"></path>
+                                    <path d="M7.5 10.5L12 6l4.5 4.5"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-panel story-panel-copy">
+                    <button class="story-close" type="button" data-story-close aria-label="Close story">Close</button>
+
+                    <div class="story-scroll" id="story-scroll" aria-label="Story chapters">
+                        <article class="story-chapter is-active" id="story-chapter-1" data-story-id="01"
+                            data-chip="FIRST STORY" data-label="Origin Stage" data-footer="JABEZ / CHAPTER 01">
+                            <div class="story-chapter-inner">
+                                <p class="story-kicker">Chapter One</p>
+                                <h2 class="story-title story-title-primary" id="story-title">
+                                    I started as a curious kid making Minecraft plugins. Later, that curiosity turned
+                                    into a bigger idea: building websites that real people could actually use.
+                                </h2>
+
+                                <p class="story-note">
+                                    That was the first real shift, from making things for fun to building things for
+                                    people.
+                                </p>
+
+                                <div class="story-scroll-hint" aria-hidden="true">
+                                    <span>Scroll for chapter 02</span>
+                                    <span class="story-scroll-hint-icon">
+                                        <svg class="story-arrow-icon" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 6v12"></path>
+                                            <path d="M7.5 13.5 12 18l4.5-4.5"></path>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="story-chapter story-chapter-two-container" id="story-chapter-2"
+                            data-story-id="02" data-chip="DUABOOTH" data-label="Gap Closed"
+                            data-footer="JABEZ / CHAPTER 02">
+                            <div class="story-chapter-inner">
+                                <div class="separated-modal">
+                                    <div class="story-chapter-two-grid">
+
+                                        <div class="sticky-side">
+                                            <div class="side-inner">
+                                                <p class="story-kicker">Chapter Two</p>
+                                                <span class="story-system-pill">System Active // D-02</span>
+                                            </div>
+                                            <div class="story-stage-cluster">
+                                                <span class="story-stage-label">Gap Closed</span>
+                                                <div class="story-stage-number">02</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="parallax-main">
+                                            <div class="reveal-section">
+                                                <h2 class="story-title text-reveal">
+                                                    I built Duabooth, a web photo booth for making photo strips with
+                                                    friends.
+                                                </h2>
+                                            </div>
+
+                                            <div class="reveal-section">
+                                                <p class="story-note text-reveal">
+                                                    The gap I saw was in the group experience. Most photo booth tools
+                                                    either felt too solo or became clunky once more people joined.
+                                                </p>
+                                            </div>
+
+                                            <div class="reveal-section">
+                                                <p class="story-note text-reveal">
+                                                    Duabooth closed that gap with session types for solo, partner, and
+                                                    squad use, plus QR and PIN joining, approval controls, and reset
+                                                    tools that kept shared sessions clean instead of chaotic.
+                                                </p>
+
+                                                <div class="story-tags" aria-label="Duabooth features">
+                                                    <span class="story-tag tag-anim" style="--i:1">Solo</span>
+                                                    <span class="story-tag tag-anim" style="--i:2">Partner</span>
+                                                    <span class="story-tag tag-anim" style="--i:3">Squad</span>
+                                                    <span class="story-tag tag-anim" style="--i:4">QR / PIN join</span>
+                                                    <span class="story-tag tag-anim" style="--i:5">Approval flow</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="story-footer">
+                        <span data-story-footer>JABEZ / CHAPTER 01</span>
+                        <button class="story-footer-action" type="button" data-story-close>
+                            Back Down
+                            <span class="story-footer-arrow" aria-hidden="true">
+                                <svg class="story-arrow-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 6v12"></path>
+                                    <path d="M7.5 13.5 12 18l4.5-4.5"></path>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from "three";
+
+        const topologyMount = document.getElementById("duabooth-webgl");
+        const topologySection = document.querySelector(".topology-section");
+
+        if (topologyMount && topologySection) {
+            const scene = new THREE.Scene();
+            scene.background = null;
+            scene.fog = new THREE.Fog(0xffffff, 10, 30);
+
+            const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+            camera.position.set(0, 0, 12);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            topologyMount.appendChild(renderer.domElement);
+
+            const createHoloEnv = () => {
+                const canvas = document.createElement("canvas");
+                canvas.width = 1024;
+                canvas.height = 512;
+
+                const ctx = canvas.getContext("2d");
+                const gradient = ctx.createLinearGradient(0, 0, 1024, 0);
+                gradient.addColorStop(0, "#ff4d8d");
+                gradient.addColorStop(0.22, "#ffd84d");
+                gradient.addColorStop(0.45, "#7bff69");
+                gradient.addColorStop(0.65, "#61f2ff");
+                gradient.addColorStop(0.82, "#6d79ff");
+                gradient.addColorStop(1, "#ff59f7");
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, 1024, 512);
+
+                for (let i = 0; i < 24; i += 1) {
+                    ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.92)" : "rgba(0,0,0,0.95)";
+                    ctx.fillRect(Math.random() * 1024, 0, 18 + Math.random() * 16, 512);
+                }
+
+                const texture = new THREE.CanvasTexture(canvas);
+                texture.mapping = THREE.EquirectangularReflectionMapping;
+                return texture;
+            };
+
+            scene.environment = createHoloEnv();
+
+            const material = new THREE.MeshPhysicalMaterial({
+                color: 0xffffff,
+                metalness: 0.92,
+                roughness: 0.1,
+                envMapIntensity: 2.6,
+                clearcoat: 1,
+                iridescence: 1,
+                iridescenceIOR: 1.5,
+                iridescenceThicknessRange: [100, 400]
+            });
+
+            const numPoints = 300;
+            const tubularSegments = 340;
+            const radialSegments = 42;
+            const baseRadius = 0.34;
+
+            const getSessionLoopPoints = (time, morph) => {
+                const points = [];
+
+                for (let i = 0; i <= numPoints; i += 1) {
+                    const t = (i / numPoints) * Math.PI * 2;
+                    const hX = 1.6 * Math.pow(Math.sin(t), 3);
+                    const hY = 1.3 * Math.cos(t) - 0.5 * Math.cos(2 * t) - 0.2 * Math.cos(3 * t) - 0.1 * Math.cos(4 * t);
+                    const hZ = Math.sin(t * 2) * 0.5;
+
+                    const sessionX = (Math.sin(t) + 2 * Math.sin(2 * t)) * 1.15;
+                    const sessionY = (Math.cos(t) - 2 * Math.cos(2 * t)) * 1.15;
+                    const sessionZ = -Math.sin(3 * t) * 1.45;
+
+                    const x = THREE.MathUtils.lerp(hX * 2, sessionX, morph);
+                    const y = THREE.MathUtils.lerp(hY * 2, sessionY, morph);
+                    const z = THREE.MathUtils.lerp(hZ * 2, sessionZ, morph);
+                    const pulse = 1 + Math.sin(time * 3 + t * 4) * 0.04;
+
+                    points.push(new THREE.Vector3(x * pulse, y * pulse, z * pulse));
+                }
+
+                return points;
+            };
+
+            const curve = new THREE.CatmullRomCurve3(getSessionLoopPoints(0, 0), true);
+            const initialGeometry = new THREE.TubeGeometry(curve, tubularSegments, baseRadius, radialSegments, true);
+            const topologyMesh = new THREE.Mesh(initialGeometry, material);
+            scene.add(topologyMesh);
+
+            const resizeTopology = () => {
+                const width = topologyMount.clientWidth;
+                const height = topologyMount.clientHeight;
+
+                renderer.setSize(width, height);
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+            };
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        topologySection.dataset.active = entry.isIntersecting ? "true" : "false";
+                    });
+                },
+                { threshold: 0.2 }
+            );
+
+            observer.observe(topologySection);
+            resizeTopology();
+
+            const clock = new THREE.Clock();
+
+            const animateTopology = () => {
+                requestAnimationFrame(animateTopology);
+
+                const elapsedTime = clock.getElapsedTime();
+                const morphPhase = (Math.sin(elapsedTime * 0.8) + 1) / 2;
+
+                const nextCurve = new THREE.CatmullRomCurve3(getSessionLoopPoints(elapsedTime, morphPhase), true);
+                topologyMesh.geometry.dispose();
+                topologyMesh.geometry = new THREE.TubeGeometry(nextCurve, tubularSegments, baseRadius, radialSegments, true);
+
+                topologyMesh.rotation.y = elapsedTime * 0.22;
+                topologyMesh.rotation.z = Math.sin(elapsedTime * 0.3) * 0.12;
+
+                renderer.render(scene, camera);
+            };
+
+            animateTopology();
+            window.addEventListener("resize", resizeTopology);
+        }
+    </script>
+
+    <script>
+        const title = document.querySelector(".ransom-title");
+
+        document.querySelectorAll(".link-item").forEach((item) => {
+            const randomRot = Math.random() * 4 - 2;
+            item.style.transform = `rotate(${randomRot}deg)`;
+        });
+
+        const fitTitle = () => {
+            title.style.setProperty("--title-scale", "1");
+            if (window.matchMedia("(max-width: 560px)").matches) {
+                return;
+            }
+            const availableWidth = title.parentElement.clientWidth - 8;
+            const naturalWidth = title.scrollWidth;
+            const scale = Math.min(1, availableWidth / naturalWidth);
+            title.style.setProperty("--title-scale", scale.toFixed(3));
+        };
+
+        const storySheet = document.getElementById("story-sheet");
+        const storyOpenTrigger = document.querySelector("[data-story-open]");
+        const storyCloseTriggers = document.querySelectorAll("[data-story-close]");
+        const storyCloseButton = document.querySelector(".story-close");
+        const storyScroll = document.getElementById("story-scroll");
+        const storyChapters = Array.from(document.querySelectorAll(".story-chapter"));
+        const storyChipText = document.querySelector("[data-story-chip]");
+        const storyMetaText = document.querySelector("[data-story-meta]");
+        const storyNumberText = document.querySelector("[data-story-number]");
+        const storyFooterText = document.querySelector("[data-story-footer]");
+        const storyVisualPanel = document.querySelector(".story-panel-visual");
+        const storyFooter = document.querySelector(".story-footer");
+        let activeStoryId = storyChapters[0]?.dataset.storyId ?? "01";
+        let storySyncTimer;
+
+        const syncStoryPanel = (chapter) => {
+            if (!chapter) {
+                return;
+            }
+
+            storyChapters.forEach((item) => {
+                item.classList.toggle("is-active", item === chapter);
+            });
+
+            if (chapter.dataset.storyId === activeStoryId) {
+                return;
+            }
+
+            activeStoryId = chapter.dataset.storyId;
+            window.clearTimeout(storySyncTimer);
+            storyVisualPanel.classList.add("is-syncing");
+            storyFooter.classList.add("is-syncing");
+
+            storySyncTimer = window.setTimeout(() => {
+                storyChipText.textContent = chapter.dataset.chip;
+                storyMetaText.textContent = chapter.dataset.label;
+                storyNumberText.textContent = chapter.dataset.storyId;
+                storyFooterText.textContent = chapter.dataset.footer;
+                storyVisualPanel.classList.remove("is-syncing");
+                storyFooter.classList.remove("is-syncing");
+            }, 120);
+        };
+
+        const storyObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    entry.target.dataset.visibleRatio = entry.isIntersecting
+                        ? entry.intersectionRatio.toFixed(3)
+                        : "0";
+                });
+
+                const nextChapter = storyChapters.reduce((best, chapter) => {
+                    const ratio = Number(chapter.dataset.visibleRatio || 0);
+                    return ratio > best.ratio ? { chapter, ratio } : best;
+                }, { chapter: storyChapters[0], ratio: 0 }).chapter;
+
+                syncStoryPanel(nextChapter);
+            },
+            {
+                root: storyScroll,
+                threshold: Array.from({ length: 21 }, (_, i) => i * 0.05)
+            }
+        );
+
+        storyChapters.forEach((chapter) => {
+            storyObserver.observe(chapter);
+        });
+
+        const revealObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-revealed");
+                    }
+                });
+            },
+            {
+                root: storyScroll,
+                threshold: 0.3
+            }
+        );
+
+        document.querySelectorAll(".reveal-section").forEach((section) => {
+            revealObserver.observe(section);
+        });
+
+        const openStory = () => {
+            storyScroll.scrollTop = 0;
+            syncStoryPanel(storyChapters[0]);
+            document.body.classList.add("story-open");
+            storySheet.setAttribute("aria-hidden", "false");
+            storySheet.inert = false;
+            storyCloseButton.focus();
+        };
+
+        const closeStory = () => {
+            document.body.classList.remove("story-open");
+            storySheet.setAttribute("aria-hidden", "true");
+            storySheet.inert = true;
+            storyOpenTrigger.focus();
+        };
+
+        storyOpenTrigger.addEventListener("click", (event) => {
+            event.preventDefault();
+            openStory();
+        });
+
+        storyCloseTriggers.forEach((trigger) => {
+            trigger.addEventListener("click", closeStory);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && document.body.classList.contains("story-open")) {
+                closeStory();
+            }
+        });
+
+        const noiseCanvas = document.getElementById("noise-canvas");
+        const gl = noiseCanvas.getContext("webgl", { alpha: true, antialias: false });
+
+        if (gl) {
+            const vsSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const fsSource = `
+                precision mediump float;
+                uniform vec2 u_resolution;
+
+                float random(vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
+                }
+
+                void main() {
+                    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                    float rnd = random(st * vec2(1000.0, 1000.0));
+                    vec3 color = vec3(rnd);
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            const compileShader = (type, source) => {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                return shader;
+            };
+
+            const vertexShader = compileShader(gl.VERTEX_SHADER, vsSource);
+            const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fsSource);
+            const program = gl.createProgram();
+
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const vertices = new Float32Array([
+                -1.0, -1.0, 1.0, -1.0, -1.0, 1.0,
+                -1.0, 1.0, 1.0, -1.0, 1.0, 1.0
+            ]);
+
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+
+            const resizeNoise = () => {
+                noiseCanvas.width = window.innerWidth;
+                noiseCanvas.height = window.innerHeight;
+                gl.viewport(0, 0, noiseCanvas.width, noiseCanvas.height);
+                gl.uniform2f(resolutionLocation, noiseCanvas.width, noiseCanvas.height);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+            };
+
+            resizeNoise();
+            window.addEventListener("resize", resizeNoise);
+        } else {
+            noiseCanvas.remove();
+        }
+
+        fitTitle();
+        window.addEventListener("resize", fitTitle);
+        window.addEventListener("load", fitTitle);
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(fitTitle);
+        }
+    </script>
+</body>
+
+</html>
