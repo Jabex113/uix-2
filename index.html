@@ -8,12 +8,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bangers&family=Courier+Prime:wght@700&family=Permanent+Marker&family=Rock+Salt&family=Special+Elite&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bangers&family=Courier+Prime:wght@700&family=Permanent+Marker&family=Rock+Salt&family=Special+Elite&family=Michroma&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div class="splash-screen" id="splash-screen" aria-hidden="true">
+        <div class="splash-panel splash-panel-left"></div>
+        <div class="splash-panel splash-panel-right"></div>
+
+        <div class="splash-content">
+            <div class="splash-name">JABEZ</div>
+            <div class="splash-loader" aria-hidden="true"></div>
+        </div>
+    </div>
+
     <canvas id="noise-canvas" aria-hidden="true"></canvas>
 
     <div class="chaos-wrapper">
@@ -62,9 +72,9 @@
                 MY PORTFOLIO
             </a>
 
-            <a href="#story-sheet" class="link-item" data-story-open>
+            <a href="#story-chapters" class="link-item" data-chapter-trigger>
                 <div class="link-bg"></div>
-                LISTEN TO THE STORY
+                READ THE CHAPTERS
             </a>
         </nav>
 
@@ -90,142 +100,244 @@
         </div>
     </section>
 
-    <div class="story-backdrop" data-story-close></div>
-
-    <section class="story-sheet" id="story-sheet" role="dialog" aria-modal="true" aria-hidden="true"
-        aria-labelledby="story-title" inert>
-        <div class="story-sheet-shell">
-            <div class="story-sheet-handle" aria-hidden="true"></div>
-
-            <div class="story-app">
-                <div class="story-panel story-panel-visual">
-                    <svg class="story-topo-lines" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice"
-                        aria-hidden="true">
-                        <path d="M-50,100 Q100,50 200,150 T450,100" fill="none"></path>
-                        <path d="M-50,200 Q150,150 250,250 T450,200" fill="none"></path>
-                        <path d="M-50,300 Q120,280 220,350 T450,320" fill="none"></path>
-                        <path d="M-50,400 Q180,350 280,450 T450,420" fill="none"></path>
-                        <path d="M-50,500 Q100,480 200,550 T450,520" fill="none"></path>
-                        <circle cx="100" cy="200" r="40" fill="none"></circle>
-                        <circle cx="300" cy="400" r="60" fill="none"></circle>
-                    </svg>
-
-                    <div class="story-chip"><span data-story-chip>FIRST STORY</span></div>
-
-                    <div class="story-meta">
-                        <span class="story-meta-label" data-story-meta>Origin Stage</span>
-                        <div class="story-number">
-                            <span data-story-number>01</span>
-                            <span class="story-number-arrow" aria-hidden="true">
-                                <svg class="story-arrow-icon" viewBox="0 0 24 24" fill="none">
-                                    <path d="M12 18V6"></path>
-                                    <path d="M7.5 10.5L12 6l4.5 4.5"></path>
-                                </svg>
-                            </span>
-                        </div>
-                    </div>
+    <section id="story-chapters" class="integrated-chapters">
+        <div class="layout-container">
+            <div class="chapter-module chapter-intro-module">
+                <div class="chapter-structural-band chapter-reveal chapter-reveal-fade" style="--reveal-delay: 0.05s;">
+                    <div class="chapter-band-item">Story</div>
+                    <div class="chapter-band-item">Signal</div>
+                    <div class="chapter-band-item">Status</div>
+                    <div class="chapter-band-item">Boot</div>
                 </div>
 
-                <div class="story-panel story-panel-copy">
-                    <button class="story-close" type="button" data-story-close aria-label="Close story">Close</button>
-
-                    <div class="story-scroll" id="story-scroll" aria-label="Story chapters">
-                        <article class="story-chapter is-active" id="story-chapter-1" data-story-id="01"
-                            data-chip="FIRST STORY" data-label="Origin Stage" data-footer="JABEZ / CHAPTER 01">
-                            <div class="story-chapter-inner">
-                                <p class="story-kicker">Chapter One</p>
-                                <h2 class="story-title story-title-primary" id="story-title">
-                                    I started as a curious kid making Minecraft plugins. Later, that curiosity turned
-                                    into a bigger idea: building websites that real people could actually use.
-                                </h2>
-
-                                <p class="story-note">
-                                    That was the first real shift, from making things for fun to building things for
-                                    people.
-                                </p>
-
-                                <div class="story-scroll-hint" aria-hidden="true">
-                                    <span>Scroll for chapter 02</span>
-                                    <span class="story-scroll-hint-icon">
-                                        <svg class="story-arrow-icon" viewBox="0 0 24 24" fill="none">
-                                            <path d="M12 6v12"></path>
-                                            <path d="M7.5 13.5 12 18l4.5-4.5"></path>
-                                        </svg>
-                                    </span>
+                <div class="chapter-cards-grid">
+                    <article class="chapter-feature-card chapter-feature-card-wide chapter-feature-card-hero chapter-reveal chapter-reveal-up" style="--reveal-delay: 0.05s;">
+                        <div class="chapter-card-label-band">Chapter 01</div>
+                        <div class="chapter-card-title-band">
+                            <h3>Building<br>Things</h3>
+                        </div>
+                        <div class="chapter-card-content-band">
+                            <div class="chapter-text-primary">
+                                I started as a curious kid making Minecraft plugins. Later, that curiosity turned into building strange things on the internet.
+                            </div>
+                            <div class="chapter-text-secondary">
+                                <ul>
+                                    <li>SYSTEM STATUS ACTIVE</li>
+                                    <li>ORIGIN STAGE LIVE</li>
+                                    <li>SECURE CONNECTION</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="chapter-card-footer-band">
+                            <div class="chapter-visual-texture chapter-cyan-target">
+                                <div class="chapter-pattern-target"></div>
+                            </div>
+                            <div class="chapter-metrics-stack">
+                                <div class="chapter-metric-block top chapter-bg-white">
+                                    <span class="chapter-metric-word">ACTIVE</span>
+                                    <span class="chapter-metric-label">System Status</span>
+                                </div>
+                                <div class="chapter-metric-block chapter-bg-cyan">
+                                    <span class="chapter-metric-word">CH 01</span>
+                                    <span class="chapter-metric-label">Origin Stage</span>
                                 </div>
                             </div>
-                        </article>
+                        </div>
+                    </article>
 
-                        <article class="story-chapter story-chapter-two-container" id="story-chapter-2"
-                            data-story-id="02" data-chip="DUABOOTH" data-label="Gap Closed"
-                            data-footer="JABEZ / CHAPTER 02">
-                            <div class="story-chapter-inner">
-                                <div class="separated-modal">
-                                    <div class="story-chapter-two-grid">
-
-                                        <div class="sticky-side">
-                                            <div class="side-inner">
-                                                <p class="story-kicker">Chapter Two</p>
-                                                <span class="story-system-pill">System Active // D-02</span>
-                                            </div>
-                                            <div class="story-stage-cluster">
-                                                <span class="story-stage-label">Gap Closed</span>
-                                                <div class="story-stage-number">02</div>
-                                            </div>
-                                        </div>
-
-                                        <div class="parallax-main">
-                                            <div class="reveal-section">
-                                                <h2 class="story-title text-reveal">
-                                                    I built Duabooth, a web photo booth for making photo strips with
-                                                    friends.
-                                                </h2>
-                                            </div>
-
-                                            <div class="reveal-section">
-                                                <p class="story-note text-reveal">
-                                                    The gap I saw was in the group experience. Most photo booth tools
-                                                    either felt too solo or became clunky once more people joined.
-                                                </p>
-                                            </div>
-
-                                            <div class="reveal-section">
-                                                <p class="story-note text-reveal">
-                                                    Duabooth closed that gap with session types for solo, partner, and
-                                                    squad use, plus QR and PIN joining, approval controls, and reset
-                                                    tools that kept shared sessions clean instead of chaotic.
-                                                </p>
-
-                                                <div class="story-tags" aria-label="Duabooth features">
-                                                    <span class="story-tag tag-anim" style="--i:1">Solo</span>
-                                                    <span class="story-tag tag-anim" style="--i:2">Partner</span>
-                                                    <span class="story-tag tag-anim" style="--i:3">Squad</span>
-                                                    <span class="story-tag tag-anim" style="--i:4">QR / PIN join</span>
-                                                    <span class="story-tag tag-anim" style="--i:5">Approval flow</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
+                    <article class="chapter-feature-card chapter-reveal chapter-reveal-up" style="--reveal-delay: 0.14s;">
+                        <div class="chapter-card-label-band">Signal 01</div>
+                        <div class="chapter-card-title-band">
+                            <h3>Curiosity<br>Index</h3>
+                        </div>
+                        <div class="chapter-card-content-band">
+                            <div class="chapter-text-primary">
+                                Curiosity is still the operating condition. The baseline is ordinary, but the working mode stays closer to obsession than caution whenever there is something interesting to build.
+                            </div>
+                            <div class="chapter-text-secondary">
+                                <ul>
+                                    <li>99.9% SIGNAL</li>
+                                    <li>2.4% AVG BASELINE</li>
+                                    <li>MAX LEVEL</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="chapter-card-footer-band">
+                            <div class="chapter-visual-texture chapter-green-target">
+                                <div class="chapter-pattern-target"></div>
+                            </div>
+                            <div class="chapter-metrics-stack">
+                                <div class="chapter-metric-block top chapter-bg-white">
+                                    <div><span class="chapter-metric-value">99.9%</span></div>
+                                    <span class="chapter-metric-label">Risk Assessment</span>
+                                </div>
+                                <div class="chapter-metric-block chapter-bg-green">
+                                    <span class="chapter-metric-word">MAX</span>
+                                    <span class="chapter-metric-label">Curiosity Lvl</span>
                                 </div>
                             </div>
-                        </article>
-                    </div>
+                        </div>
+                    </article>
 
-                    <div class="story-footer">
-                        <span data-story-footer>JABEZ / CHAPTER 01</span>
-                        <button class="story-footer-action" type="button" data-story-close>
-                            Back Down
-                            <span class="story-footer-arrow" aria-hidden="true">
-                                <svg class="story-arrow-icon" viewBox="0 0 24 24" fill="none">
-                                    <path d="M12 6v12"></path>
-                                    <path d="M7.5 13.5 12 18l4.5-4.5"></path>
-                                </svg>
-                            </span>
-                        </button>
-                    </div>
+                    <article class="chapter-feature-card chapter-reveal chapter-reveal-up" style="--reveal-delay: 0.24s;">
+                        <div class="chapter-card-label-band">Runtime 01</div>
+                        <div class="chapter-card-title-band">
+                            <h3>Live<br>Processing</h3>
+                        </div>
+                        <div class="chapter-card-content-band">
+                            <div class="chapter-text-primary">
+                                The system is already online. Build frequency stays high, the signal is stable, and the workflow keeps moving without waiting for permission to look polished first.
+                            </div>
+                            <div class="chapter-text-secondary">
+                                <ul>
+                                    <li>ONLINE</li>
+                                    <li>READY STATE</li>
+                                    <li>CONTINUOUS BUILD</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="chapter-card-footer-band">
+                            <div class="chapter-visual-texture chapter-white-target">
+                                <div class="chapter-pattern-target"></div>
+                            </div>
+                            <div class="chapter-metrics-stack">
+                                <div class="chapter-metric-block top chapter-bg-white">
+                                    <span class="chapter-metric-word">ONLINE</span>
+                                    <span class="chapter-metric-label">Live Processing</span>
+                                </div>
+                                <div class="chapter-metric-block chapter-bg-yellow">
+                                    <span class="chapter-metric-word">READY</span>
+                                    <span class="chapter-metric-label">Connection State</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
+
+            <div class="chapter-module">
+                <div class="chapter-structural-band chapter-reveal chapter-reveal-fade" style="--reveal-delay: 0.22s;">
+                    <div class="chapter-band-item">Product</div>
+                    <div class="chapter-band-item">Session</div>
+                    <div class="chapter-band-item">Control</div>
+                    <div class="chapter-band-item">Output</div>
+                </div>
+
+                <div class="chapter-cards-grid">
+                    <article class="chapter-feature-card chapter-reveal chapter-reveal-up" style="--reveal-delay: 0.18s;">
+                        <div class="chapter-card-label-band">Module 01</div>
+                        <div class="chapter-card-title-band">
+                            <h3>Duabooth<br>Engine</h3>
+                        </div>
+                        <div class="chapter-card-content-band">
+                            <div class="chapter-text-primary">
+                                A web photo booth for making photo strips with friends. The system is built around fast session starts, shared capture flow, and a format that feels playful instead of disposable.
+                            </div>
+                            <div class="chapter-text-secondary">
+                                <ul>
+                                    <li>PHOTO STRIPS</li>
+                                    <li>SHARED CAPTURE</li>
+                                    <li>WEB-FIRST FLOW</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="chapter-card-footer-band">
+                            <div class="chapter-visual-texture chapter-cyan-target">
+                                <div class="chapter-pattern-target"></div>
+                            </div>
+                            <div class="chapter-metrics-stack">
+                                <div class="chapter-metric-block top chapter-bg-cyan">
+                                    <div><span class="chapter-metric-value">2024</span></div>
+                                    <span class="chapter-metric-label">Launch Year</span>
+                                </div>
+                                <div class="chapter-metric-block chapter-bg-white">
+                                    <span class="chapter-metric-word">LIVE</span>
+                                    <span class="chapter-metric-label">Photo Booth</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="chapter-feature-card chapter-reveal chapter-reveal-up" style="--reveal-delay: 0.28s;">
+                        <div class="chapter-card-label-band">Module 02</div>
+                        <div class="chapter-card-title-band">
+                            <h3>Group<br>Experience Sync</h3>
+                        </div>
+                        <div class="chapter-card-content-band">
+                            <div class="chapter-text-primary">
+                                Sessions are designed for people joining together instead of one device doing everything. Entry is quick, the host stays in control, and the group can move through capture without losing pace.
+                            </div>
+                            <div class="chapter-text-secondary">
+                                <ul>
+                                    <li>QR ENTRY</li>
+                                    <li>PIN JOIN</li>
+                                    <li>SQUAD MODE</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="chapter-card-footer-band">
+                            <div class="chapter-visual-texture chapter-green-target">
+                                <div class="chapter-pattern-target"></div>
+                            </div>
+                            <div class="chapter-metrics-stack">
+                                <div class="chapter-metric-block top chapter-bg-white">
+                                    <span class="chapter-metric-word">QR/PIN</span>
+                                    <span class="chapter-metric-label">Join Modes</span>
+                                </div>
+                                <div class="chapter-metric-block chapter-bg-green">
+                                    <div><span class="chapter-metric-value">SQUAD</span></div>
+                                    <span class="chapter-metric-label">Session Type</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="chapter-feature-card chapter-feature-card-wide chapter-reveal chapter-reveal-up" style="--reveal-delay: 0.38s;">
+                        <div class="chapter-card-label-band">Module 03</div>
+                        <div class="chapter-card-title-band">
+                            <h3>Approval<br>Layer</h3>
+                        </div>
+                        <div class="chapter-card-content-band">
+                            <div class="chapter-text-primary">
+                                Clean shared sessions without the chaos. Host-only approval keeps the room coordinated, protects the flow, and stops the product from turning messy the moment more people join in.
+                            </div>
+                            <div class="chapter-text-secondary">
+                                <ul>
+                                    <li>HOST CONTROLS</li>
+                                    <li>CLEAN SESSIONS</li>
+                                    <li>GROUP ORDER</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="chapter-card-footer-band">
+                            <div class="chapter-visual-texture chapter-white-target">
+                                <div class="chapter-pattern-target"></div>
+                            </div>
+                            <div class="chapter-metrics-stack">
+                                <div class="chapter-metric-block top chapter-bg-white">
+                                    <span class="chapter-metric-word">HOST</span>
+                                    <span class="chapter-metric-label">Authority</span>
+                                </div>
+                                <div class="chapter-metric-block chapter-bg-yellow">
+                                    <div><span class="chapter-metric-value">SAFE</span></div>
+                                    <span class="chapter-metric-label">Session State</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <footer class="tech-footer chapter-reveal chapter-reveal-fade" style="--reveal-delay: 0.46s;">
+                <div>
+                    JABEZ SYSTEMS CORP<br>
+                    MANILA
+                </div>
+                <div style="text-align: right;">
+                    SYS_ID: #EOA15E<br>
+                    LATENCY: 12ms
+                </div>
+            </footer>
         </div>
     </section>
 
@@ -375,6 +487,11 @@
 
     <script>
         const title = document.querySelector(".ransom-title");
+        const splashScreen = document.getElementById("splash-screen");
+        const chapterLink = document.querySelector("[data-chapter-trigger]");
+        const chapterSection = document.getElementById("story-chapters");
+        const chapterRevealItems = document.querySelectorAll(".chapter-reveal");
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         document.querySelectorAll(".link-item").forEach((item) => {
             const randomRot = Math.random() * 4 - 2;
@@ -392,122 +509,73 @@
             title.style.setProperty("--title-scale", scale.toFixed(3));
         };
 
-        const storySheet = document.getElementById("story-sheet");
-        const storyOpenTrigger = document.querySelector("[data-story-open]");
-        const storyCloseTriggers = document.querySelectorAll("[data-story-close]");
-        const storyCloseButton = document.querySelector(".story-close");
-        const storyScroll = document.getElementById("story-scroll");
-        const storyChapters = Array.from(document.querySelectorAll(".story-chapter"));
-        const storyChipText = document.querySelector("[data-story-chip]");
-        const storyMetaText = document.querySelector("[data-story-meta]");
-        const storyNumberText = document.querySelector("[data-story-number]");
-        const storyFooterText = document.querySelector("[data-story-footer]");
-        const storyVisualPanel = document.querySelector(".story-panel-visual");
-        const storyFooter = document.querySelector(".story-footer");
-        let activeStoryId = storyChapters[0]?.dataset.storyId ?? "01";
-        let storySyncTimer;
+        if (chapterSection) {
+            const sectionObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            chapterSection.classList.add("is-visible");
+                        }
+                    });
+                },
+                {
+                    threshold: 0.2,
+                    rootMargin: "0px 0px -10% 0px"
+                }
+            );
 
-        const syncStoryPanel = (chapter) => {
-            if (!chapter) {
-                return;
-            }
+            sectionObserver.observe(chapterSection);
+        }
 
-            storyChapters.forEach((item) => {
-                item.classList.toggle("is-active", item === chapter);
+        if (chapterRevealItems.length) {
+            const revealObserver = new IntersectionObserver(
+                (entries, observer) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) {
+                            return;
+                        }
+
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    });
+                },
+                {
+                    threshold: 0.22,
+                    rootMargin: "0px 0px -8% 0px"
+                }
+            );
+
+            chapterRevealItems.forEach((item) => {
+                revealObserver.observe(item);
             });
+        }
 
-            if (chapter.dataset.storyId === activeStoryId) {
-                return;
-            }
+        if (chapterLink && chapterSection) {
+            let chapterTransitionTimer;
+            let chapterScrollTimer;
 
-            activeStoryId = chapter.dataset.storyId;
-            window.clearTimeout(storySyncTimer);
-            storyVisualPanel.classList.add("is-syncing");
-            storyFooter.classList.add("is-syncing");
+            chapterLink.addEventListener("click", (event) => {
+                event.preventDefault();
+                window.clearTimeout(chapterTransitionTimer);
+                window.clearTimeout(chapterScrollTimer);
 
-            storySyncTimer = window.setTimeout(() => {
-                storyChipText.textContent = chapter.dataset.chip;
-                storyMetaText.textContent = chapter.dataset.label;
-                storyNumberText.textContent = chapter.dataset.storyId;
-                storyFooterText.textContent = chapter.dataset.footer;
-                storyVisualPanel.classList.remove("is-syncing");
-                storyFooter.classList.remove("is-syncing");
-            }, 120);
-        };
+                document.body.classList.add("chapter-transitioning");
+                chapterSection.classList.add("is-targeting");
 
-        const storyObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    entry.target.dataset.visibleRatio = entry.isIntersecting
-                        ? entry.intersectionRatio.toFixed(3)
-                        : "0";
-                });
+                const scrollDelay = prefersReducedMotion ? 0 : 120;
+                chapterScrollTimer = window.setTimeout(() => {
+                    chapterSection.scrollIntoView({
+                        behavior: prefersReducedMotion ? "auto" : "smooth",
+                        block: "start"
+                    });
+                }, scrollDelay);
 
-                const nextChapter = storyChapters.reduce((best, chapter) => {
-                    const ratio = Number(chapter.dataset.visibleRatio || 0);
-                    return ratio > best.ratio ? { chapter, ratio } : best;
-                }, { chapter: storyChapters[0], ratio: 0 }).chapter;
-
-                syncStoryPanel(nextChapter);
-            },
-            {
-                root: storyScroll,
-                threshold: Array.from({ length: 21 }, (_, i) => i * 0.05)
-            }
-        );
-
-        storyChapters.forEach((chapter) => {
-            storyObserver.observe(chapter);
-        });
-
-        const revealObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("is-revealed");
-                    }
-                });
-            },
-            {
-                root: storyScroll,
-                threshold: 0.3
-            }
-        );
-
-        document.querySelectorAll(".reveal-section").forEach((section) => {
-            revealObserver.observe(section);
-        });
-
-        const openStory = () => {
-            storyScroll.scrollTop = 0;
-            syncStoryPanel(storyChapters[0]);
-            document.body.classList.add("story-open");
-            storySheet.setAttribute("aria-hidden", "false");
-            storySheet.inert = false;
-            storyCloseButton.focus();
-        };
-
-        const closeStory = () => {
-            document.body.classList.remove("story-open");
-            storySheet.setAttribute("aria-hidden", "true");
-            storySheet.inert = true;
-            storyOpenTrigger.focus();
-        };
-
-        storyOpenTrigger.addEventListener("click", (event) => {
-            event.preventDefault();
-            openStory();
-        });
-
-        storyCloseTriggers.forEach((trigger) => {
-            trigger.addEventListener("click", closeStory);
-        });
-
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && document.body.classList.contains("story-open")) {
-                closeStory();
-            }
-        });
+                chapterTransitionTimer = window.setTimeout(() => {
+                    document.body.classList.remove("chapter-transitioning");
+                    chapterSection.classList.remove("is-targeting");
+                }, prefersReducedMotion ? 220 : 1200);
+            });
+        }
 
         const noiseCanvas = document.getElementById("noise-canvas");
         const gl = noiseCanvas.getContext("webgl", { alpha: true, antialias: false });
@@ -583,7 +651,17 @@
 
         fitTitle();
         window.addEventListener("resize", fitTitle);
-        window.addEventListener("load", fitTitle);
+        window.addEventListener("load", () => {
+            fitTitle();
+            window.setTimeout(() => {
+                document.body.classList.add("splash-opening");
+                window.setTimeout(() => {
+                    if (splashScreen) {
+                        splashScreen.style.display = "none";
+                    }
+                }, prefersReducedMotion ? 180 : 1150);
+            }, prefersReducedMotion ? 240 : 1000);
+        });
 
         if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(fitTitle);
